@@ -1,0 +1,1393 @@
+
+/* =========================================
+   RINKO KAWAUCHI
+========================================= */
+
+/* 1. FONT */
+@font-face {
+    font-family: "Rambla";
+    src: url("fonts/Rambla-Regular.ttf") format("truetype");
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: "Rambla";
+    src: url("fonts/Rambla-Bold.ttf") format("truetype");
+    font-weight: 700;
+}
+
+@font-face {
+    font-family: "SeoulHangang";
+    src: url("fonts/SeoulHangangCEB.ttf") format("truetype");
+}
+
+/* 2. BASIC */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    overflow-x: hidden;
+    background: #f7f9f8;
+    color: #405157;
+    font-family: "Rambla", sans-serif;
+    font-size: 14px;
+}
+
+section {
+    width: 100%;
+    max-width: 100%;
+}
+
+img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+h1, h2, h3 {
+    font-family: "SeoulHangang", serif;
+    font-weight: normal;
+}
+
+p, small, span {
+    font-family: "Rambla", sans-serif;
+}
+
+p {
+    line-height: 1.8;
+    word-break: keep-all;
+}
+
+/* 3. HEADER */
+header {
+    width: 100%;
+    height: 58px;
+    padding: 0 4%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #d9eff3;
+}
+
+header h1 {
+    font-family: "Rambla", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: #40565c;
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+    gap: 45px;
+}
+
+header nav a {
+    position: relative;
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: #405157;
+    transition: 0.3s;
+}
+
+header nav a:hover {
+    color: #8aafb9;
+}
+
+header nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0;
+    height: 1px;
+    background: #405860;
+    transition: 0.3s;
+}
+
+header nav a:hover::after {
+    width: 100%;
+}
+
+/* 4. MAIN VISUAL */
+.main-visual {
+    height: 700px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #f7f9f8;
+}
+
+.main-image {
+    height: 700px;
+    overflow: hidden;
+}
+
+.main-image img {
+    animation: imageZoom 1.5s ease;
+}
+
+.main-title {
+    height: 700px;
+    padding: 0 7%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.main-title h2 {
+    font-size: 58px;
+    line-height: 1.15;
+    color: #304247;
+    animation: textUp 1s ease;
+}
+
+.main-title p {
+    margin-top: 20px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: #53666b;
+}
+
+/* 5. INTRO */
+.intro {
+    height: 700px;
+    display: grid;
+    grid-template-columns: 42fr 36fr 22fr;
+    overflow: hidden;
+}
+
+.intro-text {
+    position: relative;
+    height: 700px;
+    overflow: hidden;
+}
+
+.intro-text .intro-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.intro-text::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(242, 247, 242, 0.72);
+}
+
+.intro-content {
+    position: relative;
+    z-index: 1;
+    padding: 9% 7%;
+}
+
+.intro-content h2 {
+    margin-bottom: 28px;
+    font-size: 24px;
+    color: #45636b;
+}
+
+.intro-content p {
+    margin-bottom: 14px;
+    font-size: 13px;
+    line-height: 1.85;
+    color: #34494e;
+}
+
+.intro-content small {
+    font-size: 10px;
+    color: #52676c;
+}
+
+.intro-center {
+    height: 700px;
+    display: grid;
+    grid-template-rows: 72fr 28fr;
+    overflow: hidden;
+}
+
+.intro-hand,
+.intro-detail,
+.intro-butterfly,
+.intro-water {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.intro-right {
+    height: 700px;
+    display: grid;
+    grid-template-rows: 52fr 48fr;
+    overflow: hidden;
+}
+
+/* 6. SEMEAR */
+.semear {
+    height: 800px;
+    padding: 70px 4%;
+    display: grid;
+    grid-template-columns: 58fr 42fr;
+    gap: 35px;
+    align-items: center;
+    background: #f7f9f8;
+}
+
+.semear-images {
+    width: 100%;
+    height: 560px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    overflow: hidden;
+}
+
+.semear-images > div {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.semear-images img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.semear-img1 {
+    grid-column: 1;
+    grid-row: 1 / 3;
+}
+
+.semear-img2 {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.semear-img3 {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.semear-img4 {
+    grid-column: 3;
+    grid-row: 1 / 3;
+}
+
+.semear-text {
+    padding: 20px 5%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.semear-text h2 {
+    margin-bottom: 35px;
+    font-size: 34px;
+    letter-spacing: 2px;
+    color: #40545b;
+}
+
+.semear-text p {
+    margin-bottom: 20px;
+    font-size: 13px;
+    line-height: 2;
+    color: #405157;
+}
+
+.semear-text .jp {
+    color: #65767a;
+}
+
+/* 7. AILA */
+.aila {
+    height: 900px;
+    padding: 45px 0 35px;
+    display: flex;
+    flex-direction: column;
+    background: #dceff3;
+    overflow: hidden;
+}
+
+.aila-images {
+    position: relative;
+    width: 100%;
+    height: 650px;
+    flex: 0 0 650px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    overflow: hidden;
+}
+
+.aila-images > img {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    object-fit: cover;
+}
+
+.aila-images > img:first-of-type {
+    object-position: 100% center;
+}
+
+.aila-images h2 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    width: 28%;
+    padding: 15px 0;
+    text-align: center;
+    font-size: 38px;
+    letter-spacing: 8px;
+    color: #526b73;
+    background: rgba(255, 255, 255, 0.82);
+}
+
+.aila-text {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    padding: 20px 10%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    background: #f7f9f8;
+}
+
+.aila-text p {
+    margin-bottom: 8px;
+    font-size: 12px;
+    line-height: 1.8;
+    color: #405157;
+}
+
+.aila-text .jp {
+    color: #64767a;
+}
+
+/* 8. ILLUMINANCE */
+.illuminance {
+    height: 900px;
+    padding: 50px 3%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #dceff3;
+}
+
+.illuminance-box {
+    width: 100%;
+    height: 760px;
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: center;
+    justify-items: center;
+    background: #f8faf9;
+}
+
+/* 왼쪽 영역 */
+.illuminance-left {
+    width: 100%;
+    max-width: 720px;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    justify-self: center;
+    align-self: stretch;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) 270px;
+    gap: 18px;
+}
+
+.illuminance-text {
+    min-height: 0;
+    padding: 20px 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+}
+
+.illuminance-text h2 {
+    margin-bottom: 25px;
+    font-size: 32px;
+    letter-spacing: 3px;
+    color: #435b62;
+}
+
+.illuminance-text p {
+    margin-bottom: 14px;
+    font-size: 13px;
+    line-height: 1.9;
+    color: #405258;
+}
+
+.illuminance-text .jp {
+    color: #64767a;
+}
+
+/* 계단 사진 */
+.illuminance-bottom {
+    width: 100%;
+    height: 270px;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.illuminance-bottom img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 오른쪽 4개 사진 */
+.illuminance-images {
+    width: 100%;
+    max-width: 620px;
+    aspect-ratio: 1 / 1;
+    height: auto;
+    min-width: 0;
+    justify-self: center;
+    align-self: end;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    overflow: hidden;
+}
+
+.illuminance-images > img {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    object-fit: cover;
+}
+
+/* 9. YAMANAMI */
+.yamanami {
+    height: 780px;
+    padding: 35px 3%;
+    display: grid;
+    grid-template-columns: 21fr 48fr 31fr;
+    grid-template-rows: minmax(0, 1fr);
+    gap: 14px;
+    background: #b7d7e1;
+    overflow: hidden;
+}
+
+.yamanami-left {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    display: grid;
+    grid-template-rows: 1.25fr 0.75fr;
+    gap: 12px;
+}
+
+.yamanami-hand,
+.yamanami-japanese {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.yamanami-japanese {
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    background: #f7f9f8;
+}
+
+.yamanami-japanese p {
+    font-size: 11px;
+    line-height: 1.8;
+    color: #43565b;
+}
+
+.yamanami-center {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 0.78fr 1.22fr;
+    grid-template-rows: 120px minmax(0, 1fr);
+    gap: 12px;
+}
+
+.yamanami-title {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    height: 100%;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    background: #f7f9f8;
+}
+
+.yamanami-title h2 {
+    font-size: 29px;
+    line-height: 1.3;
+    color: #405860;
+}
+
+.yamanami-paint {
+    grid-column: 1;
+    grid-row: 2;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.yamanami-town {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.yamanami-right {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    display: grid;
+    grid-template-rows: 0.75fr 1.25fr;
+    gap: 12px;
+}
+
+.yamanami-korean {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f7f9f8;
+}
+
+.yamanami-korean p {
+    width: 78%;
+    max-width: 300px;
+    margin: 0 auto;
+    font-size: 12px;
+    line-height: 1.85;
+    color: #43565b;
+}
+
+.yamanami-sakura {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.yamanami-hand img,
+.yamanami-paint img,
+.yamanami-town img,
+.yamanami-sakura img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 10. ARTIST */
+.artist {
+    height: 700px;
+    padding: 40px 0;
+    display: flex;
+    align-items: center;
+    background: #b7d7e1;
+}
+
+.artist-image {
+    width: 55%;
+    height: 620px;
+    overflow: hidden;
+}
+
+.artist-image img {
+    object-position: center 35%;
+}
+
+.artist-info {
+    width: 45%;
+    height: 620px;
+    padding: 50px 7%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #f7f9f8;
+}
+
+.artist-info h2 {
+    margin-bottom: 38px;
+    font-size: 29px;
+    line-height: 1.5;
+    letter-spacing: 1px;
+    color: #40545a;
+}
+
+.artist-content h3 {
+    margin-bottom: 14px;
+    font-size: 16px;
+    color: #40545a;
+}
+
+.artist-content p {
+    font-size: 13px;
+    line-height: 2;
+    color: #46585c;
+}
+
+/* 11. COLLECTION */
+.collection {
+    height: 700px;
+    padding: 0 3%;
+    display: grid;
+    grid-template-columns: 28% 1fr;
+    gap: 28px;
+    align-items: center;
+    background: #f2f7f6;
+}
+
+.history {
+    position: relative;
+    width: 100%;
+    height: 470px;
+    padding: 25px 20px 25px 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+    background: #c6e4ec;
+}
+
+.history-background {
+    position: absolute;
+    left: 15px;
+    top: 5%;
+    width: 4px;
+    height: 90%;
+    background: #9dc5d1;
+}
+
+.history-item {
+    position: relative;
+    z-index: 1;
+}
+
+.history-item h3 {
+    margin-bottom: 3px;
+    font-family: "Rambla", sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #405b63;
+}
+
+.history-item p {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #43565b;
+}
+
+.book-list {
+    width: 90%;
+    height: 430px;
+    justify-self: center;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+.book {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.book-two,
+.book-four {
+    padding-top: 30px;
+}
+
+.book img,
+.book-info {
+    width: 80%;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.book img {
+    height: 250px;
+    object-fit: contain;
+    background: #ffffff;
+    transition: transform 0.3s;
+}
+
+.book img:hover {
+    transform: translateY(-5px);
+}
+
+.book-info {
+    text-align: left;
+}
+
+.book-info h3 {
+    margin-bottom: 5px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #40545a;
+}
+
+.book-info span {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12px;
+    color: #76959d;
+}
+
+.book-info p {
+    font-size: 11px;
+    line-height: 1.8;
+    color: #536469;
+}
+
+/* 12. FOOTER */
+.footer {
+    width: 100%;
+    min-height: 65px;
+    padding: 15px 4%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #9fc8d4;
+    color: #ffffff;
+}
+
+.footer p {
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.footer-contact {
+    text-align: right;
+}
+
+/* 13. ANIMATION */
+@keyframes imageZoom {
+    from {
+        transform: scale(1.04);
+        opacity: 0.7;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes textUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.intro img,
+.semear-images img,
+.aila-images img,
+.illuminance-images img,
+.yamanami img,
+.artist-image img {
+    transition: filter 0.35s ease;
+}
+
+.intro img:hover,
+.semear-images img:hover,
+.aila-images img:hover,
+.illuminance-images img:hover,
+.yamanami img:hover,
+.artist-image img:hover {
+    filter: brightness(1.08);
+}
+
+/* 14. TABLET */
+@media (min-width: 701px) and (max-width: 1000px) {
+
+    header nav {
+        gap: 24px;
+    }
+
+    header nav a {
+        font-size: 12px;
+    }
+
+    .main-visual,
+    .main-image,
+    .main-title {
+        height: 600px;
+    }
+
+    .main-title h2 {
+        font-size: 42px;
+    }
+
+    .intro,
+    .intro-text,
+    .intro-center,
+    .intro-right {
+        height: 600px;
+    }
+
+    .intro-content {
+        padding: 7%;
+    }
+
+    .intro-content h2 {
+        font-size: 19px;
+        margin-bottom: 18px;
+    }
+
+    .intro-content p {
+        font-size: 11px;
+    }
+
+    .semear {
+        height: 680px;
+        padding: 45px 3%;
+        gap: 20px;
+    }
+
+    .semear-images {
+        height: 480px;
+    }
+
+    .semear-text {
+        padding: 10px;
+    }
+
+    .semear-text h2 {
+        font-size: 26px;
+    }
+
+    .semear-text p {
+        font-size: 11px;
+    }
+
+    /* AILA */
+    .aila {
+        height: 760px;
+        padding: 40px 0;
+    }
+
+    .aila-images {
+        height: 520px;
+        flex-basis: 520px;
+    }
+
+    .aila-images h2 {
+        font-size: 30px;
+    }
+
+    /* ILLUMINANCE */
+    .illuminance {
+        height: 760px;
+        padding: 25px 2%;
+    }
+
+    .illuminance-box {
+        height: 660px;
+        padding: 18px;
+        gap: 14px;
+    }
+
+    .illuminance-left {
+        grid-template-rows: minmax(0, 1fr) 180px;
+        gap: 12px;
+    }
+
+    .illuminance-bottom {
+        height: 180px;
+    }
+
+    .illuminance-text {
+        padding: 15px 5%;
+    }
+
+    .illuminance-text h2 {
+        font-size: 25px;
+    }
+
+    .illuminance-text p {
+        font-size: 11px;
+    }
+
+    .illuminance-images {
+        max-width: 100%;
+        width: 100%;
+        gap: 8px;
+    }
+
+    /* YAMANAMI */
+    .yamanami {
+        height: 660px;
+        padding: 25px 2%;
+        grid-template-columns: 20fr 48fr 32fr;
+        gap: 10px;
+    }
+
+    .yamanami-center {
+        grid-template-columns: 0.78fr 1.22fr;
+        grid-template-rows: 100px minmax(0, 1fr);
+    }
+
+    .yamanami-right {
+        grid-template-rows: 0.8fr 1.2fr;
+    }
+
+    .yamanami-title h2 {
+        font-size: 22px;
+    }
+
+    .yamanami-japanese,
+    .yamanami-korean {
+        padding: 10px;
+    }
+
+    .yamanami-japanese p,
+    .yamanami-korean p {
+        width: 95%;
+        font-size: 9px;
+        line-height: 1.7;
+    }
+
+    .yamanami-sakura {
+        width: 100%;
+        height: 100%;
+    }
+
+    /* ARTIST */
+    .artist {
+        height: 600px;
+    }
+
+    .artist-image,
+    .artist-info {
+        height: 520px;
+    }
+
+    .artist-info {
+        padding: 25px;
+    }
+
+    .artist-info h2 {
+        font-size: 22px;
+    }
+
+    .artist-content p {
+        font-size: 11px;
+    }
+
+    /* COLLECTION */
+    .collection {
+        height: 620px;
+        grid-template-columns: 25% 1fr;
+        gap: 15px;
+    }
+
+    .history {
+        height: 430px;
+        padding-left: 28px;
+    }
+
+    .book-list {
+        width: 100%;
+        gap: 10px;
+    }
+
+    .book img,
+    .book-info {
+        width: 85%;
+    }
+
+    .book img {
+        height: 210px;
+    }
+}
+
+/* 15. MOBILE */
+@media (max-width: 700px) {
+
+    /* HEADER */
+    header {
+        height: auto;
+        padding: 14px 5%;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    header h1 {
+        font-size: 12px;
+    }
+
+    header nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 6px;
+    }
+
+    header nav a {
+        font-size: 10px;
+        letter-spacing: 0.5px;
+    }
+
+    /* MAIN VISUAL */
+    .main-visual {
+        height: auto;
+        grid-template-columns: 1fr;
+    }
+
+    .main-image {
+        height: 90vw;
+    }
+
+    .main-title {
+        height: 65vw;
+        padding: 8%;
+    }
+
+    .main-title h2 {
+        font-size: 10vw;
+    }
+
+    .main-title p {
+        font-size: 11px;
+    }
+
+    /* INTRO */
+    .intro {
+        height: auto;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .intro-text {
+        grid-column: 1 / 3;
+        height: 115vw;
+    }
+
+    .intro-content {
+        padding: 8%;
+    }
+
+    .intro-content h2 {
+        font-size: 5vw;
+        margin-bottom: 18px;
+    }
+
+    .intro-content p {
+        font-size: 3vw;
+        margin-bottom: 3vw;
+    }
+
+    .intro-center,
+    .intro-right {
+        height: 80vw;
+    }
+
+    /* SEMEAR */
+    .semear {
+        height: auto;
+        padding: 30px 5%;
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .semear-images {
+        height: 110vw;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .semear-img1 {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .semear-img2 {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .semear-img3 {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .semear-img4 {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .semear-text {
+        padding: 0;
+    }
+
+    .semear-text h2 {
+        font-size: 7vw;
+        margin-bottom: 20px;
+    }
+
+    .semear-text p {
+        font-size: 3vw;
+    }
+
+    /* AILA */
+    .aila {
+        height: auto;
+        padding: 25px 0;
+    }
+
+    .aila-images {
+        height: 100vw;
+        flex-basis: 100vw;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+    }
+
+    .aila-images h2 {
+        width: 42%;
+        font-size: 7vw;
+        letter-spacing: 4px;
+    }
+
+    .aila-images > img:first-of-type {
+        object-position: 100% center;
+    }
+
+    .aila-text {
+        height: auto;
+        padding: 20px 5%;
+    }
+
+    .aila-text p {
+        font-size: 2.7vw;
+    }
+
+    /* ILLUMINANCE */
+    .illuminance {
+        height: auto;
+        padding: 15px;
+    }
+
+    .illuminance-box {
+        height: auto;
+        grid-template-columns: 1fr;
+        padding: 12px;
+        gap: 12px;
+    }
+
+    .illuminance-left {
+        grid-template-rows: auto 50vw;
+    }
+
+    .illuminance-text {
+        padding: 20px 5%;
+    }
+
+    .illuminance-text h2 {
+        font-size: 7vw;
+    }
+
+    .illuminance-text p {
+        font-size: 2.8vw;
+    }
+
+    .illuminance-bottom {
+        height: 50vw;
+    }
+
+    .illuminance-images {
+        width: 100%;
+        max-width: 100%;
+        aspect-ratio: 1 / 1;
+        height: auto;
+        gap: 8px;
+    }
+
+    /* YAMANAMI */
+    .yamanami {
+        height: auto;
+        padding: 18px;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .yamanami-left,
+    .yamanami-center,
+    .yamanami-right {
+        display: contents;
+    }
+
+    .yamanami-hand,
+    .yamanami-paint,
+    .yamanami-town,
+    .yamanami-sakura {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 3 / 4;
+    }
+
+    .yamanami-title {
+        grid-column: 1 / 3;
+        grid-row: auto;
+        min-height: 80px;
+    }
+
+    .yamanami-japanese,
+    .yamanami-korean {
+        min-height: 180px;
+        padding: 10px;
+    }
+
+    .yamanami-japanese p,
+    .yamanami-korean p {
+        width: 100%;
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+    .yamanami-title h2 {
+        font-size: 7vw;
+    }
+
+    /* ARTIST */
+    .artist {
+        height: auto;
+        padding: 15px;
+        flex-direction: column;
+    }
+
+    .artist-image {
+        width: 100%;
+        height: 75vw;
+    }
+
+    .artist-info {
+        width: 100%;
+        height: auto;
+        padding: 8%;
+    }
+
+    .artist-info h2 {
+        font-size: 6vw;
+        margin-bottom: 25px;
+    }
+
+    .artist-content h3 {
+        font-size: 3.5vw;
+    }
+
+    .artist-content p {
+        font-size: 2.8vw;
+    }
+
+    /* COLLECTION */
+    .collection {
+        height: auto;
+        padding: 25px 5%;
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .history {
+        height: auto;
+        padding: 20px 15px 20px 30px;
+        gap: 10px;
+    }
+
+    .history-background {
+        left: 12px;
+    }
+
+    .book-list {
+        width: 100%;
+        height: auto;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px 12px;
+    }
+
+    .book-two,
+    .book-four {
+        padding-top: 15px;
+    }
+
+    .book img,
+    .book-info {
+        width: 90%;
+    }
+
+    .book img {
+        height: 55vw;
+    }
+
+    .book-info h3 {
+        font-size: 12px;
+    }
+
+    .book-info p {
+        font-size: 10px;
+    }
+
+    /* FOOTER */
+    .footer {
+        min-height: 55px;
+        padding: 12px 5%;
+    }
+
+    .footer p {
+        font-size: 9px;
+    }
+}
